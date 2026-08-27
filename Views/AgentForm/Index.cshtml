@@ -1,0 +1,152 @@
+﻿@model ETIIOnlineInquiry.Models.AgentForm.Transactions.AgentFormModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-container background-image">
+    <div class="calculator-container">
+
+        <div class="form-section">
+            <h3>Agent/Broker Application</h3>
+
+            <div class="form-group" id="PosContainer">
+                @Html.Partial("_LoadPosition")
+            </div>
+
+            <div class="form-group" id="NatureOrgContainer">
+                @Html.Partial("_LoadNatureOrg")
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(Model => Model.LastName)
+                @Html.TextBoxFor(Model => Model.LastName, "", new { id = "txtLastName", @class = "custom-control", placeholder = "Enter your last name*" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(Model => Model.FirstName)
+                @Html.TextBoxFor(Model => Model.FirstName, "", new { id = "txtFirstName", @class = "custom-control", placeholder = "Enter your first name*" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(Model => Model.MiddleName)
+                @Html.TextBoxFor(Model => Model.MiddleName, "", new { id = "txtMIName", @class = "custom-control", placeholder = "Enter your middle name" })
+            </div>
+
+            <div class="form-group" id="PosContainer">
+                @Html.Partial("_LoadGender")
+            </div>
+
+            <div class="form-group" id="PosContainer">
+                @Html.Partial("_LoadCivilStatus")
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(Model => Model.DateOfBirth)
+                @Html.TextBoxFor(Model => Model.DateOfBirth, "", new { id = "txtBirthDate", @class = "custom-control", @type = "date" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(Model => Model.TinNo)
+                @Html.TextBoxFor(Model => Model.TinNo, "", new { id = "txtTinNo", @class = "custom-control", placeholder = "Enter your tin no.*" })
+            </div>
+
+        </div>
+
+        <!-- Result Box -->
+        <div class="form-section">
+
+            <div class="form-group">
+                @Html.LabelFor(Model => Model.CellNo)
+                @Html.TextBoxFor(Model => Model.CellNo, "", new { id = "txtMobileNo", @class = "custom-control", placeholder = "Enter your mobile no.(+63) 900000000*" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(Model => Model.EmailAddress)
+                @Html.TextBoxFor(Model => Model.EmailAddress, "", new { id = "txtEmailAddress", @class = "custom-control", placeholder = "Enter your emal address*" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(Model => Model.HomeBuildingNo)
+                @Html.TextBoxFor(Model => Model.HomeBuildingNo, "", new { id = "txtHomeNo", @class = "custom-control", placeholder = "Enter your Home Building No.*" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(Model => Model.Street)
+                @Html.TextBoxFor(Model => Model.Street, "", new { id = "txtStreet", @class = "custom-control", placeholder = "Enter your street*" })
+            </div>
+
+            <div class="form-group" id="TownCityContainer">
+                @Html.Partial("_LoadTown")
+            </div>
+
+            <div class="form-group" id="AreaContainer">
+                @Html.Partial("_LoadArea")
+            </div>
+
+            <div id="BrookerContainer" style="display:none">
+
+                <div class="form-group">
+                    @Html.LabelFor(Model => Model.PRCLicenseNo)
+                    @Html.TextBoxFor(Model => Model.PRCLicenseNo, "", new { id = "txtPRCLicenseNo", @class = "custom-control", placeholder = "Enter your PRC License No.*" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(Model => Model.PRCDateIssue)
+                    @Html.TextBoxFor(Model => Model.PRCDateIssue, "", new { id = "txtPRCDateIssue", @class = "custom-control", @type = "date" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(Model => Model.PRCDateExpiration)
+                    @Html.TextBoxFor(Model => Model.PRCDateExpiration, "", new { id = "txtPRCDateExpiration", @class = "custom-control", @type = "date" })
+                </div>
+            </div>
+
+            <div class="form-check">
+                @Html.CheckBoxFor(m => m.IsAgree, new { @class = "form-check-input", id = "chkAgree" })
+                <label class="form-check-label" for="chkAgree">
+                    I confirm that I have read, consent, and agree to Euro Towers International Inc.
+                    <a href="https://eurotowersintl.com/data-privacy/" target="_blank">Data Privacy Policy</a>
+                </label>
+            </div>
+
+            <div class="buttons">
+                <div class="left-button">
+                    <button type="button" id="btn_submit" class="btn-modern btn-submit" disabled>SUBMIT</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Validation Modal -->
+<div id="validationModal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <h4><b>Missing Fields</b></h4>
+        <p id="validationMessage" style="text-align: left;"></p>
+        <button type="button" id="btn_close_val" class="modal-btn">OK</button>
+    </div>
+</div>
+
+<!-- Submit model -->
+<div id="submitModal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <h4><b>Do you want to submit now?.</b></h4>
+        <button type="button" id="btn_ok" class="btn-modern btn-submit">OK</button>
+        <button type="button" id="btn_close_submit" class="modal-btn" style="background-color:gray">CANCEL</button>
+    </div>
+</div>
+
+<!-- Success model -->
+<div id="successModal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <h4><b>You've successfully submitted your schedule.</b></h4>
+        <form>
+            <button type="submit" id="btn_success" class="btn-modern btn-submit">OK</button>
+        </form>
+    </div>
+</div>
+
+@*<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.js"></script>*@
+<script src="~/Scripts/Controllers/AgentFormController.js"></script>

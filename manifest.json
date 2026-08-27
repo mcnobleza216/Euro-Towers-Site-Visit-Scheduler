@@ -1,0 +1,51 @@
+//{
+//  "name": "ETII Loan Calculator",
+//  "short_name": "ETII Loan Calculator",
+//  "start_url": "/LoanCalculator",
+//  "display": "standalone",
+//  "background_color": "#f4f6f9",
+//  "theme_color": "#044472",
+//  "icons": [
+//    {
+//      "src": "/icon-96x96.png",
+//      "sizes": "96x96",
+//      "type": "image/png"
+//    },
+//    {
+//      "src": "/icon-192x192.png",
+//      "sizes": "192x192",
+//      "type": "image/png"
+//    },
+//    {
+//      "src": "/icon-512x512.png",
+//      "sizes": "512x512",
+//      "type": "image/png"
+//    }
+//  ]
+//}
+
+{
+  "name": "ETII Loan Calculator",
+  "short_name": "ETII Loan Calculator",
+  "start_url": "/LoanCalculator",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#044472",
+  "icons": [
+    {
+      "src": "/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

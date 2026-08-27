@@ -1,0 +1,101 @@
+﻿@model ETIIOnlineInquiry.Models.SiteVisitCalendar.Transactions.SiteVisitCalendarModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-container background-image">
+    <div class="calculator-container">
+
+        <div class="form-section">
+
+            <div class="form-group">
+                <h3 style="margin-bottom:0;">Ready to take the next step?</h3>
+                <label style="margin-top:0;font-style:italic">Choose a date that works for you and we'll make it happen</label>
+                @Html.HiddenFor(m => m.DateScheduled, new { id = "selectedDate" })
+                <div id="datepicker" style="font-size:large; width:stretch"></div>
+            </div>
+
+            <div class="form-group">
+                <label style="text-align: justify; font-style:italic">Please note that all site visit schedules must be booked at <b>least two (2) days in advance</b> to ensure proper coordination and preparation. All required fields in the form must be <b>filled out truthfully and completely</b> to validate your booking. Schedules are subject to confirmation and availability. Euro Towers International Inc. reserves the right to adjust or reschedule your visit in the event of unforeseen circumstances.</label>
+            </div>
+
+        </div>
+
+        <!-- Result Box -->
+        <div class="form-section">
+
+            <div class="form-group" id="dataContainer">
+                @Html.Partial("_LoadPreferredTimePartialList")
+            </div>
+
+            <div class="form-group" id="dataProjectContainer">
+                @Html.Partial("_LoadSiteProjectPartialList")
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.FullName)
+                <input id="txtFullName" type="text" name="FullName" class="custom-control" placeholder="Full Name*" required value="@Model.FullName" />
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.EmailAddress)
+                <input id="txtEmailAddress" type="text" name="EmailAddress" class="custom-control" placeholder="Email Address*" value="@Model.EmailAddress" />
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.ContactNumber)
+                <input id="txtContactNumber" type="text" name="ContactNumber" class="custom-control" placeholder="Contact Number (Tel. Number / Mobile Number)*" required value="@Model.ContactNumber" />
+            </div>
+
+            <div class="form-check">
+                @Html.CheckBoxFor(m => m.IsAgree, new { @class = "form-check-input", id = "chkAgree" })
+                <label class="form-check-label" for="chkAgree">
+                    I confirm that I have read, consent, and agree to Euro Towers International Inc.
+                    <a href="https://eurotowersintl.com/data-privacy/" target="_blank">Data Privacy Policy</a>
+                </label>
+            </div>
+
+            <div class="buttons">
+                <div class="left-button">
+                    <button type="button" id="btn_submit" class="btn-modern btn-submit" disabled>SUBMIT</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Validation Modal -->
+<div id="validationModal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <h4><b>Missing Fields</b></h4>
+        <p id="validationMessage" style="text-align: left;"></p>
+        <button onclick="closeModal()" class="modal-btn">OK</button>
+    </div>
+</div>
+
+<!-- Submit model -->
+<div id="submitModal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <h4><b>Do you want to submit now?.</b></h4>
+        <button type="button" id="btn_ok" class="btn-modern btn-submit">OK</button>
+        <button onclick="closeSubmitModal()" class="modal-btn" style="background-color:gray">CANCEL</button>
+    </div>
+</div>
+
+<!-- Success model -->
+<div id="successModal" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <h4><b>You've successfully submitted your schedule.</b></h4>
+        <form>
+            <button type="submit" id="btn_success" class="btn-modern btn-submit">OK</button>
+        </form>
+    </div>
+</div>
+
+<script src="~/Scripts/Controllers/SitevisitcalendarController.js"></script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SG9TLWYG20"></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-SG9TLWYG20');</script>

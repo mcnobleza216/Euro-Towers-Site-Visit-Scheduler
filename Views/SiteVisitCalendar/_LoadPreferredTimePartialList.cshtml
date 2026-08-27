@@ -1,0 +1,10 @@
+﻿@model ETIIOnlineInquiry.Models.SiteVisitCalendar.Transactions.SiteVisitCalendarModel
+
+@Html.HiddenFor(m => m.PreferredTimeId, new { id = "preftimeId" })
+@Html.HiddenFor(m => m.PreferredTimeId, new { id = "PreferredTimeText" })
+@Html.LabelFor(m => m.PreferredTimeId)
+@Html.DropDownList("PreferredTimeModel",
+    new SelectList(ViewBag.LoadPreferredTimeList, "Id", "TimeDesc"),
+    "",
+    new { @class = "dropdown", @onChange = "SelectedValueTime(this)", @id = "dlist_pftime" })
+

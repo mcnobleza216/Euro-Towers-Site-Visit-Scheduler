@@ -1,0 +1,237 @@
+﻿<!--@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>ETII Loan Calculator</title>
+    <link rel="icon" href="~/icon-96x96.ico" type="image/x-icon" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">-->
+    @*MANIFEST FOR PWA*@
+    <!--<link rel="manifest" href="~/Root/manifest.json">
+    <meta name="theme-color" content="#044472">
+
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/Content/Components/Content/css/style.css">--> @*Bootstrap*@
+    <!--<link rel="stylesheet" href="~/Content/Components/Content/css/dashboard/page.css">--> @*Page Style*@
+<!--</head>
+<body>
+
+    <div class="centered-header">
+        <div class="logo">
+            <img src="~/Content/Components/Content/images/logo/etii_white.png" alt="Logo">
+        </div>
+    </div>
+
+    <div class="page-container background-image">
+        <div class="calculator-container">
+
+            <div class="form-section">
+                <h3>Loan Calculator</h3>
+
+                <div class="form-group">
+                    <label>Preferred Project</label>
+                    <select id="project">
+                        <option value="" selected disabled hidden>-- Select Preferred Project --</option>
+                        <option value="Vivaldi Residences Davao">Vivaldi Residences Davao</option>
+                        <option value="Vivaldi Residences Cubao">Vivaldi Residences Cubao</option>
+                        <option value="Milan Residenze Fairview">Milan Residenze Fairview</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Unit Style</label>
+                    <select id="unitStyle">
+                        <option value="" selected disabled hidden>-- Select Preferred Unit--</option>
+                        <option value="Studio">Studio</option>
+                        <option value="One-Bedroom">One-Bedroom</option>
+                        <option value="Two-Bedroom">Two-Bedroom</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Loan Type</label>
+                    <select id="loanType">
+                        <option value="" selected disabled hidden>-- Select Loan Type--</option>
+                        <option value="In-House">In-House</option>
+                        <option value="Bank">Bank</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Downpayment Terms:</label>
+                    <input type="range" id="downpayment" min="0" max="2" step="1" value="1">
+                    <div class="slider-label" style="display: flex; justify-content: space-between;">
+                        <span>5%</span>
+                        <span>10%</span>
+                        <span>20%</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Years of Amortization</label>
+                    <select id="years">
+                    </select>
+                </div>
+
+                <div class="buttons">
+                    <div class="left-button">
+                        <button class="btn-modern btn-compute" id="btn_compute" type="button">COMPUTE</button>
+                    </div>
+                    <div class="right-button">
+                        <button class="btn-modern btn-reset" id="btn_reset" type="button">RESET</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Result Box -->
+            <!--<div class="results-box">
+                <label>Estimated Loan Amount</label>
+                <input type="text" id="loanAmount" value="Php 850,000.00" disabled>
+
+                <label>Monthly Amortization</label>
+                <input type="text" id="monthlyAmort" value="Php 25,000.00" disabled>
+
+                <label>Required Monthly Income</label>
+                <input type="text" id="monthlyIncome" value="Php 40,000.00" disabled>
+
+                <small style="display: block; margin-top: 20px;">
+                    <strong>DISCLAIMER:</strong> Please note that the quoted estimated loan amount, monthly amortization, and required monthly income are indicative only. Final amounts, including the monthly amortization and applicable rate, will be confirmed upon unit reservation.
+                </small>
+            </div>
+        </div>
+    </div>-->
+
+    <!-- FOOTER -->
+    <!--<div class="follow-up-section">
+        <h2>Are you ready to take the next step?</h2>
+        <p>Get the exact and official computation by completing the info below<br>Our agents will be in touch shortly.</p>
+        <form class="footer-form">
+            <input type="text" placeholder="Full Name*" required>
+            <input type="text" placeholder="Contact Number / Email Address*" required>
+
+            <div style="width: 100%; display: flex; justify-content: center; margin-top: 20px;">
+                <button type="submit" class="btn-modern btn-submit">SUBMIT</button>
+            </div>
+        </form>
+    </div>-->
+
+    <!-- Validation Modal -->
+    <!--<div id="validationModal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <h4><b>Missing Fields</b></h4>
+            <p id="validationMessage" style="text-align: left;"></p>
+            <button onclick="closeModal()" class="modal-btn">OK</button>
+        </div>
+    </div>
+
+
+    <script>
+        const loanTypeDropdown = document.getElementById("loanType");
+        const yearsDropdown = document.getElementById("years");
+
+        function populateYears(loanType) {
+            yearsDropdown.innerHTML = "";
+
+            const placeholder = document.createElement("option");
+            placeholder.textContent = "-- Select Years of Amortization --";
+            placeholder.disabled = true;
+            placeholder.selected = true;
+            placeholder.hidden = true;
+            placeholder.value = "";
+            yearsDropdown.appendChild(placeholder);
+
+            if (!loanType) return;
+
+            const type = loanType.toLowerCase();
+            const maxYears = type === "bank" ? 15 : 7;
+
+            for (let i = 1; i <= maxYears; i++) {
+                const option = document.createElement("option");
+                option.value = i;
+                option.textContent = `${i} ${i === 1 ? "year" : "years"}`;
+                yearsDropdown.appendChild(option);
+            }
+        }
+
+        // Page Load
+        populateYears(null);
+
+        // When user selects loan type
+        loanTypeDropdown.addEventListener("change", function () {
+            populateYears(this.value);
+        });
+
+        //RESET BUTTON
+        document.getElementById("btn_reset").addEventListener("click", function () {
+            document.getElementById("project").selectedIndex = 0;
+            document.getElementById("unitStyle").selectedIndex = 0;
+            document.getElementById("loanType").selectedIndex = 0;
+            populateYears(null);
+
+            document.getElementById("downpayment").value = 1;
+
+            document.getElementById("loanAmount").value = "Php 850,000.00";
+            document.getElementById("monthlyAmort").value = "Php 25,000.00";
+            document.getElementById("monthlyIncome").value = "Php 40,000.00";
+        });
+
+        function showModal(message) {
+            document.getElementById("validationMessage").innerText = message;
+            document.getElementById("validationModal").style.display = "flex";
+        }
+
+        //COMPUTE BUTTON
+        document.getElementById("btn_compute").addEventListener("click", function () {
+            let missingFields = [];
+
+            if (!document.getElementById("project").value) {
+                missingFields.push("Preferred Project");
+            }
+            if (!document.getElementById("unitStyle").value) {
+                missingFields.push("Preferred Unit Style");
+            }
+            if (!document.getElementById("loanType").value) {
+                missingFields.push("Loan Type");
+            }
+            if (!document.getElementById("years").value) {
+                missingFields.push("Years of Amortization");
+            }
+
+            if (missingFields.length > 0) {
+                const message = "Please fill in the following required field(s):<br><ul style='padding-left: 20px; text-align: left;'>" +
+                    missingFields.map(field => `<li><strong>${field}</strong></li>`).join("") +
+                    "</ul>";
+                document.getElementById("validationMessage").innerHTML = message;
+                document.getElementById("validationModal").style.display = "flex";
+            } else {
+
+                alert("COMPUTE");
+            }
+        });
+
+        function closeModal() {
+            document.getElementById("validationModal").style.display = "none";
+        }
+
+    </script>-->
+    @*FOR SERVICE WORKER*@
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("/Root/service-worker.js")
+                    .then(function (registration) {
+                        console.log("ServiceWorker registration successful with scope: ", registration.scope);
+                    }, function (err) {
+                        console.log("ServiceWorker registration failed: ", err);
+                    });
+            });
+        }
+    </script>
+
+@*</body>
+
+</html>-->*@

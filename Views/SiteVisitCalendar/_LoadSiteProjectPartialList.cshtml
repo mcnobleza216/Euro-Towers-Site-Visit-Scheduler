@@ -1,0 +1,8 @@
+﻿@model ETIIOnlineInquiry.Models.SiteVisitCalendar.Transactions.SiteVisitCalendarModel
+
+@Html.HiddenFor(m => m.ProjectCode, new { id = "projectid" })
+@Html.LabelFor(m => m.ProjectCode)
+@Html.DropDownList("SiteProjectModel",
+    new SelectList(ViewBag.LoadSiteProjectList, "ProjectCode", "ProjectName"),
+    "",
+    new { @class = "dropdown", @onChange = "SelectedValueSiteProject(this)", @id = "dlist_site_project" })

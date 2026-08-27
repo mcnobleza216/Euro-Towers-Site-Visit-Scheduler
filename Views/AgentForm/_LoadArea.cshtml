@@ -1,0 +1,7 @@
+﻿@model ETIIOnlineInquiry.Models.AgentForm.Transactions.AgentFormModel
+
+@Html.LabelFor(m => m.AreaName)
+@Html.DropDownList("AgentAreaModel",
+    new SelectList(ViewBag.LoadArea, "AreaId", "AreaName"),
+    "",
+    new { @class = "dropdown", @onChange = "", @id = "dlist_area" })

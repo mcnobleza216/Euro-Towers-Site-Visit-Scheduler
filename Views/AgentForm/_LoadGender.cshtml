@@ -1,0 +1,9 @@
+﻿@model ETIIOnlineInquiry.Models.AgentForm.Transactions.AgentFormModel
+
+@Html.HiddenFor(m => m.GenderId, new {id = "genderId" })
+@Html.HiddenFor(m => m.GenderName, new {id = "genderName" })
+@Html.LabelFor(m => m.GenderName)
+@Html.DropDownList("Gender",
+    new SelectList(ViewBag.LoadGender, "GenderId", "GenderName"),
+    "",
+    new { @class = "dropdown", @onChange = "SelectGender(this)", @id = "dlist_gender" })

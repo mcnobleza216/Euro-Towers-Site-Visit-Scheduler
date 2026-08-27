@@ -1,0 +1,9 @@
+﻿@model ETIIOnlineInquiry.Models.AgentForm.Transactions.AgentFormModel
+
+@Html.HiddenFor(m => m.NatureId, new {id = "natureId" })
+@Html.HiddenFor(m => m.NatureName, new {id = "natureName" })
+@Html.LabelFor(m => m.NatureName)
+@Html.DropDownList("OrgNature",
+    new SelectList(ViewBag.LoadOrgNature, "NatureId", "NatureName"),
+    "",
+    new { @class = "dropdown", @onChange = "SelectNatureOrg(this)", @id = "dlist_orgnature" })

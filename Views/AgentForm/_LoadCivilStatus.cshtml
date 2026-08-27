@@ -1,0 +1,9 @@
+﻿@model ETIIOnlineInquiry.Models.AgentForm.Transactions.AgentFormModel
+
+@Html.HiddenFor(m => m.CiviStatusId, new {id = "civiStatusId" })
+@Html.HiddenFor(m => m.TownCityName, new {id = "townCityName" })
+@Html.LabelFor(m => m.CivilstatusName)
+@Html.DropDownList("AgentCivilStatusModel",
+    new SelectList(ViewBag.LoadCivilStatus, "CivilStatusId", "CivilStatusName"),
+    "",
+    new { @class = "dropdown", @onChange = "", @id = "dlist_civilstatus" })

@@ -1,0 +1,9 @@
+﻿@model ETIIOnlineInquiry.Models.AgentForm.Transactions.AgentFormModel
+
+@Html.HiddenFor(m => m.PositionId, new { id = "positionId" })
+@Html.HiddenFor(m => m.PositionName, new { id = "positionName" })
+@Html.LabelFor(m => m.PositionName)
+@Html.DropDownList("Position",
+    new SelectList(ViewBag.LoadPosition, "PositionId", "PositioName"),
+    "",
+    new { @class = "dropdown", @onChange = "SelectPosition(this)", @id = "dlist_position" })

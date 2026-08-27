@@ -1,0 +1,368 @@
+﻿@model ETIIOnlineInquiry.Models.LoanCalculator.Transactions.LoanCalculatorModel
+@using Newtonsoft.Json
+
+@{
+    Layout = null;
+    var jsonUnits = JsonConvert.SerializeObject((IEnumerable<ETIIOnlineInquiry.Models.LoanCalculator.Transactions.UnitModel>)Model.UnitModel);
+    var jsonTerms = JsonConvert.SerializeObject((IEnumerable<ETIIOnlineInquiry.Models.LoanCalculator.Transactions.TermsModel >)Model.Terms);
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-NP43NB3J');</script>
+    <!-- End Google Tag Manager -->
+
+    <title>ETII Loan Calculator</title>
+    <link rel="icon" href="~/icon-96x96.ico" type="image/x-icon" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="manifest" href="~/manifest.json">
+    <meta name="theme-color" content="#044472">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/Content/Components/Content/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/Content/Components/Content/css/style.css">
+    <link rel="stylesheet" href="~/Content/Components/Content/css/dashboard/LoanCalculator/page.css">
+</head>
+
+   
+
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NP43NB3J"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div class="centered-header">
+        <!-- Logo on the left -->
+        <div class="logo">
+            <a href="https://eurotowersintl.com/">
+                <img src="~/Content/Components/Content/images/logo/etii_white.png" alt="Logo">
+            </a>
+        </div>
+
+        <!-- Back button on the right -->
+        <div class="back-button">
+            <a href="https://eurotowersintl.com/">
+                <img src="~/Content/Components/Content/images/backbutton.png" alt="Back Button">
+            </a>
+        </div>
+    </div>
+
+    <div class="page-container background-image">
+        <div class="calculator-container background-image">
+            <div class="form-section">
+                <h3>Loan Calculator</h3>
+
+                <!-- Project -->
+                <div class="form-group">
+                    <label>Preferred Project</label>
+                    <select id="project">
+                        <option value="" disabled selected hidden>-- Select Preferred Project --</option>
+                        @foreach (var proj in Model.Project)
+                        {
+                            <option value="@proj.ch_proj_code">@proj.vc_proj_name</option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Unit -->
+                <div class="form-group">
+                    <label>Preferred Unit Style</label>
+                    <select id="unitStyle">
+                        <option value="" disabled selected hidden>-- Select Preferred Unit--</option>
+                    </select>
+                </div>
+
+                <!-- Loan Type -->
+                <div class="form-group">
+                    <label>Loan Type</label>
+                    <select id="loanType">
+                        <option value="" disabled selected hidden>-- Select Loan Type--</option>
+                        @foreach (var fin in Model.Finscheme)
+                        {
+                            <option value="@fin.ch_finscheme_id">@fin.vc_finscheme_name.Trim()</option>
+                        }
+                    </select>
+                </div>
+
+                <!-- Years -->
+                <div class="form-group">
+                    <label>Years of Amortization</label>
+                    <select id="years">
+                        <option value="" disabled selected hidden>-- Select Years --</option>
+                    </select>
+                </div>
+
+                <div class="form-submit">
+                    <div class="buttons">
+                        <div class="left-button">
+                            <button class="btn-modern btn-compute" id="btn_compute" type="button">COMPUTE</button>
+                        </div>
+                        <div class="right-button">
+                            <button class="btn-modern btn-reset" id="btn_reset" type="button">RESET</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Results -->
+            <div class="results-box">
+                <label>Downpayment</label>
+                <input type="text" id="downpaymentValue" value="Php 0.00" disabled>
+                <label>Estimated Loan Amount</label>
+                <input type="text" id="loanAmount" value="Php 0.00" disabled>
+                <label>Monthly Amortization</label>
+                <input type="text" id="monthlyAmort" value="Php 0.00" disabled>
+                <label>Required Monthly Income</label>
+                <input type="text" id="monthlyIncome" value="Php 0.00" disabled>
+                <small style="display: block; margin-top: 20px;">
+                    <strong>DISCLAIMER:</strong> Please note that the estimated loan amount, monthly amortization, and required monthly income are indicative only. Final amounts will be confirmed upon unit reservation.
+                </small>
+            </div>
+        </div>
+    </div>
+     n
+    <!-- Footer -->
+    <div class="follow-up-section">
+        <h2>Are you ready to take the next step?</h2>
+        <form class="footer-form" onsubmit="event.preventDefault(); window.open('@ViewBag.SiteCalendarLink', '_blank');">
+            <div style="width: 100%; display: flex; justify-content: center; margin-top:10px">
+                <button type="submit" class="btn-modern btn-submit">SCHEDULE A VISIT</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Validation Modal -->
+    <div id="validationModal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <h4><b>Missing Fields</b></h4>
+            <p id="validationMessage" style="text-align: left;"></p>
+            <button onclick="document.getElementById('validationModal').style.display='none'" class="modal-btn">OK</button>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            //SERVICE WORKER
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("/service-worker.js")
+                 .then(reg => console.log("ServiceWorker registered:", reg.scope))
+                 .catch(err => console.log("ServiceWorker registration failed:", err));
+
+            }
+
+        const units = @Html.Raw(jsonUnits);
+        const terms = @Html.Raw(jsonTerms);
+
+        // For All Select Field
+        const projectSelect = document.getElementById("project");
+        const unitSelect = document.getElementById("unitStyle");
+        const schemeSelect = document.getElementById("loanType");
+        const termSelect = document.getElementById("years");
+
+        // For Reset Button Control
+        const selects = document.querySelectorAll("select");
+        const resultInputs = document.querySelectorAll(".results-box input");
+        const resetBtn = document.querySelector(".btn-reset");
+
+        disableselects();
+
+        function disableselects() {
+            // Disable Preferred Unit, Loan Type & Years on load
+            unitSelect.disabled = true;
+            schemeSelect.disabled = true;
+            termSelect.disabled = true;
+        }
+
+        // Clear all results
+        function clearResults() {
+            document.getElementById("loanAmount").value = "Php 0.00";
+            document.getElementById("downpaymentValue").value = "Php 0.00";
+            document.getElementById("monthlyAmort").value = "Php 0.00";
+            document.getElementById("monthlyIncome").value = "Php 0.00";
+
+        }
+
+        // Disable Reset Button when no any values
+        function checkIfResetShouldBeEnabled() {
+            let hasValue = false;
+
+            // Check if any select has a value
+            selects.forEach(sel => {
+                if (sel.value && sel.value.trim() !== "") {
+                    hasValue = true;
+                }
+            });
+
+            // Check if any result input has a value
+            resultInputs.forEach(input => {
+                if (input.value && input.value.trim() !== "") {
+                    hasValue = true;
+                }
+            });
+
+            // Enable or disable reset button
+            resetBtn.disabled = !hasValue;
+        }
+
+        // Reset a select to default placeholder
+        function resetSelect(selectEl, placeholder) {
+            selectEl.innerHTML = `<option value="" disabled selected hidden>${placeholder}</option>`;
+        }
+
+        // Project change
+        projectSelect.addEventListener("change", () => {
+            resetSelect(unitSelect, "-- Select Preferred Unit --");
+            resetSelect(termSelect, "-- Select Years --");
+            schemeSelect.selectedIndex = 0;
+
+            // Enable Preferred Unit only if a project is chosen
+            unitSelect.disabled = !projectSelect.value;
+            schemeSelect.disabled = true;
+            termSelect.disabled = true;
+            clearResults();
+
+            // Populate units for the selected project
+            if (projectSelect.value) {
+                let filteredUnits = units.filter(u => u.ch_proj_code === projectSelect.value);
+                filteredUnits.forEach(u => {
+                    let opt = document.createElement("option");
+                    opt.value = u.vc_model_name;
+                    opt.text = u.vc_model_name;
+                    opt.dataset.price = u.nu_net_tcp;
+                    unitSelect.appendChild(opt);
+                });
+            }
+        });
+
+        // Unit change
+        unitSelect.addEventListener("change", () => {
+            schemeSelect.selectedIndex = 0;
+            resetSelect(termSelect, "-- Select Years --");
+            termSelect.disabled = true;
+            clearResults();
+
+            // Enable Loan Type if unit is chosen
+            schemeSelect.disabled = !unitSelect.value;
+        });
+
+        // Loan Type change
+        schemeSelect.addEventListener("change", () => {
+            resetSelect(termSelect, "-- Select Years --");
+            clearResults();
+
+            // Populate terms for selected loan type
+            let filteredTerms = terms.filter(t => t.ch_finscheme_id === schemeSelect.value);
+            filteredTerms.forEach(t => {
+                let opt = document.createElement("option");
+                opt.value = t.ti_term;
+                /*opt.text = `${t.ti_term} years`;*/
+                opt.textContent = `${t.ti_term} ${t.ti_term == 1 ? "year" : "years"}`; // note the double equals
+                opt.dataset.rate = t.int_rate;
+                termSelect.appendChild(opt);
+            });
+
+            // Enable Years if loan type is chosen
+            termSelect.disabled = !schemeSelect.value;
+        });
+
+        // Years change
+        termSelect.addEventListener("change", () => {
+            clearResults();
+        });
+
+
+        // Compute button
+        document.getElementById("btn_compute").addEventListener("click", (e) => {
+            let missingFields = [];
+
+            if (!projectSelect.value) missingFields.push("Preferred Project");
+            if (!unitSelect.value) missingFields.push("Preferred Unit Style");
+            if (!schemeSelect.value) missingFields.push("Loan Type");
+            if (!termSelect.value) missingFields.push("Years of Amortization");
+
+            if (missingFields.length > 0) {
+                e.preventDefault();
+                document.getElementById("validationMessage").innerHTML =
+                    "<ul style='margin:0; padding-left:18px;'>" +
+                    missingFields.map(f => `<li>${f}</li>`).join("") +
+                    "</ul>";
+                document.getElementById("validationModal").style.display = "flex";
+                return;
+            }
+
+            calculateLoan();
+        });
+
+        function calculateLoan() {
+            let selectedUnit = unitSelect.options[unitSelect.selectedIndex];
+            let price = parseFloat(selectedUnit.dataset.price);
+
+            //DP
+            let downpayment = price * 0.20;
+
+            // LOAN AMOUNT
+            let loanAmount = price - downpayment;
+
+            let selectedTerm = termSelect.options[termSelect.selectedIndex];
+            let years = parseInt(selectedTerm.value);
+            let annualRate = parseFloat(selectedTerm.dataset.rate) / 100;
+
+            let monthlyRate = annualRate / 12;
+            let months = years * 12;
+
+            //MA
+            let monthlyPayment = (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+            //MONTHLY INCOME
+            let requiredIncome = monthlyPayment / 0.30;
+
+
+            document.getElementById("loanAmount").value = "Php " + (Math.ceil(loanAmount / 1000) * 1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById("downpaymentValue").value = "Php " + (Math.ceil(downpayment / 1000) * 1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById("monthlyAmort").value = "Php " + (Math.ceil(monthlyPayment / 1000) * 1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById("monthlyIncome").value = "Php " + (Math.ceil(requiredIncome / 1000) * 1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            //document.getElementById("loanAmount").value = "Php " + loanAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            //document.getElementById("downpaymentValue").value = "Php " + downpayment.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            //document.getElementById("monthlyAmort").value = "Php " + monthlyPayment.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            //document.getElementById("monthlyIncome").value = "Php " + requiredIncome.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+
+
+        // Reset button
+        document.getElementById("btn_reset").addEventListener("click", () => {
+            projectSelect.selectedIndex = 0;
+            unitSelect.innerHTML = '<option value="" disabled selected hidden>-- Select Preferred Unit--</option>';
+            schemeSelect.selectedIndex = 0;
+            termSelect.innerHTML = '<option value="" disabled selected hidden>-- Select Years --</option>';
+            clearResults();
+            disableselects();
+
+        });
+
+        checkIfResetShouldBeEnabled();
+    });
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-S2JJ6H18XM"></script>
+    <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-S2JJ6H18XM');</script>
+
+</body>
+</html>
